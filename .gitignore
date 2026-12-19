@@ -367,3 +367,6 @@ Thumbs.db
 
 # Keep 'Log' directories within 'src'
 !**/src/**/Log/
+
+# Dependencies copied by the build server
+dep/

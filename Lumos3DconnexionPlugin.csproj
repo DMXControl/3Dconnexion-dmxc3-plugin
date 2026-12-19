@@ -40,31 +40,48 @@
   <ItemGroup>
     <Reference Include="3DconnexionDriver, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>dep\3DconnexionDriver.dll</HintPath>
+      <HintPath Condition="Exists('..\3Dconnexion-driver\bin\Debug\netstandard2.0')">..\3Dconnexion-driver\bin\Debug\netstandard2.0\3DconnexionDriver.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\3DconnexionDriver.dll</HintPath>
     </Reference>
     <Reference Include="log4net">
-      <HintPath>dep\log4net.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\log4net.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\log4net.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\log4net.dll</HintPath>
     </Reference>
     <Reference Include="LumosControls">
-      <HintPath>dep\LumosControls.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\LumosControls.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\LumosControls.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\LumosControls.dll</HintPath>
     </Reference>
     <Reference Include="LumosGUI">
-      <HintPath>dep\LumosGUI.exe</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\LumosGUI.exe</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\LumosGUI.exe</HintPath>
+      <HintPath Condition="Exists('dep')">dep\LumosGUI.exe</HintPath>
     </Reference>
     <Reference Include="LumosLIB">
-      <HintPath>dep\LumosLIB.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\LumosLIB.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\LumosLIB.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\LumosLIB.dll</HintPath>
     </Reference>
     <Reference Include="LumosProtobuf">
-      <HintPath>dep\LumosProtobuf.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\LumosProtobuf.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\LumosProtobuf.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\LumosProtobuf.dll</HintPath>
     </Reference>
     <Reference Include="LumosToolsLIB">
-      <HintPath>dep\LumosToolsLIB.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\LumosToolsLIB.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\LumosToolsLIB.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\LumosToolsLIB.dll</HintPath>
     </Reference>
     <Reference Include="Skybound.VisualTips">
-      <HintPath>dep\Skybound.VisualTips.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\Skybound.VisualTips.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\Skybound.VisualTips.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\Skybound.VisualTips.dll</HintPath>
     </Reference>
     <Reference Include="SmartPropertyGrid">
-      <HintPath>dep\SmartPropertyGrid.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\SmartPropertyGrid.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\SmartPropertyGrid.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\SmartPropertyGrid.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -80,7 +97,9 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="WeifenLuo.WinFormsUI.Docking">
-      <HintPath>dep\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\master\LumosGUI\bin\Debug')">..\Lumos\master\LumosGUI\bin\Debug\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
+      <HintPath Condition="Exists('..\Lumos\LumosGUI\bin\Debug')">..\Lumos\LumosGUI\bin\Debug\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
+      <HintPath Condition="Exists('dep')">dep\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
