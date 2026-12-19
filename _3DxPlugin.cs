@@ -10,6 +10,7 @@ using org.dmxc.lumos.Kernel.DeviceProperties;
 using Lumos.GUI.Connection;
 using Lumos.GUI.Facade.DeviceProperties;
 using Lumos.GUI.Input.v2;
+using Lumos.GUI.Input.v2.PluginNodes;
 using LumosLIB.Kernel.Scene.Fanning;
 using org.dmxc.lumos.Kernel.PropertyType;
 using LumosLIB.Tools;
@@ -39,8 +40,7 @@ namespace Lumos3DconnexionPlugin
         private _3DxForm _form;
         private int exceptionCounter;
 
-        private readonly Dictionary<E3DxAchsis, _3DxInputSource> _inputSources = Enum.GetValues(typeof(E3DxAchsis))
-            .Cast<E3DxAchsis>().Select(c => new _3DxInputSource(c)).ToDictionary(c => c.Axis);
+        private IPluginNodeType _nodeType;
 
         public _3DxPlugin() 
             : base(PLUGIN_ID, PLUGIN_NAME + " Plugin") 
@@ -75,7 +75,8 @@ namespace Lumos3DconnexionPlugin
                 this._form.PluginEnabled = false;
                 this._form.Hide();
             }
-            InputManager.getInstance().UnregisterSources(_inputSources.Values);
+            _nodeType?.Dispose();
+            _nodeType = null;
         }
 
         /// <summary>
@@ -87,7 +88,8 @@ namespace Lumos3DconnexionPlugin
             this._form.PluginEnabled = true;
             this.exceptionCounter = 0;
 
-            InputManager.getInstance().RegisterSources(_inputSources.Values);
+            _nodeType = InputManager.getInstance().RegisterPluginNodeType(_3DxNodeType.CreateBuilder(this));
+            _nodeType.SetElements(new[] { _3DxNodeType.CreateElement() });
         }
 
         /// <summary>
@@ -166,11 +168,12 @@ namespace Lumos3DconnexionPlugin
 
         private void _form_DeviceMotion(object sender, _3DxMotionEventArgs e)
         {
-            foreach (var kvp in e.AxisValues)
-            {
-                var p = _inputSources.TryGetWithDefault(kvp.Key);
-                p?.SetValue(kvp.Value);
-            }
+            var nodeType = _nodeType;
+            if (nodeType is null)
+                return;
+
+            foreach (var axisValue in e.AxisValues)
+                nodeType.SetOutputValue(_3DxNodeType.ELEMENT_ID, _3DxNodeType.GetPortID(axisValue.Key), axisValue.Value);
         }
 
         public bool existsResource(EResourceDataType type, string name)

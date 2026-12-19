@@ -111,8 +111,8 @@
     <Compile Include="_3DxForm.Designer.cs">
       <DependentUpon>_3DxForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="_3DxInputSource.cs" />
     <Compile Include="_3DxMotionEventArgs.cs" />
+    <Compile Include="_3DxNodeType.cs" />
     <Compile Include="_3DxPlugin.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
