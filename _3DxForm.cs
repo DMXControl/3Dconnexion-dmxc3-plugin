@@ -33,6 +33,16 @@ namespace Lumos3DconnexionPlugin
         internal event EventHandler<_3DxMotionEventArgs> DeviceMotion;
         internal event EventHandler<ExceptionEventArgs> PluginError; 
 
+        /// <summary>
+        /// A 3D mouse was connected or disconnected, see <see cref="IsDeviceConnected"/>
+        /// </summary>
+        internal event EventHandler DeviceConnectedChanged;
+
+        /// <summary>
+        /// A 3D mouse is connected. It is checked periodically, while the plugin is enabled.
+        /// </summary>
+        internal bool IsDeviceConnected { get; private set; }
+
         public _3DxForm()
         {
             InitializeComponent();
@@ -68,6 +78,7 @@ namespace Lumos3DconnexionPlugin
         {
             DeviceMotion = null;
             PluginError = null;
+            DeviceConnectedChanged = null;
         }
 
         private void _eventTimer_Tick(object sender, EventArgs e)
@@ -188,6 +199,10 @@ namespace Lumos3DconnexionPlugin
                 if (!value)
                     _device.CloseDevice();
 
+                // The timer checks the first time after its interval
+                if (value)
+                    UpdateDeviceConnected();
+
                 //First deregister, then register to ensure Event is only registered once.
                 Lumos.GUI.WindowManager.getInstance().MainFormWindow.WndProcHooks -= MainFormWindow_WndProcHooks;
                 if (value)
@@ -197,11 +212,24 @@ namespace Lumos3DconnexionPlugin
 
         private void _3dxDeviceTimer_Tick(object sender, EventArgs e)
         {
+            UpdateDeviceConnected();
+
             if (!_device.IsAvailable)
                 Init();
             //Detect Change
             else if(_device.DeviceID != this.deviceId)
                 Init();
+        }
+
+        private void UpdateDeviceConnected()
+        {
+            var connected = _3DxDevicePresence.IsDeviceConnected();
+            if (connected == IsDeviceConnected)
+                return;
+
+            IsDeviceConnected = connected;
+            log.Info(connected ? "3D mouse connected" : "3D mouse disconnected");
+            DeviceConnectedChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void Init()

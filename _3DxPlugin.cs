@@ -58,6 +58,7 @@ namespace Lumos3DconnexionPlugin
             this._form = new _3DxForm();
             this._form.DeviceMotion += _form_DeviceMotion;
             this._form.PluginError += _form_PluginError;
+            this._form.DeviceConnectedChanged += _form_DeviceConnectedChanged;
             this.loadSettings();
 
             ResourceManager.getInstance().registerResourceProvider(this);
@@ -89,8 +90,20 @@ namespace Lumos3DconnexionPlugin
             this.exceptionCounter = 0;
 
             _nodeType = InputManager.getInstance().RegisterPluginNodeType(_3DxNodeType.CreateBuilder(this));
-            _nodeType.SetElements(new[] { _3DxNodeType.CreateElement() });
+            UpdateElements();
         }
+
+        /// <summary>
+        /// The device is only offered, while a 3D mouse is connected. Otherwise its nodes show it as not available.
+        /// </summary>
+        private void UpdateElements()
+        {
+            var form = _form;
+            var connected = (form != null) && form.IsDeviceConnected;
+            _nodeType?.SetElements(connected ? new[] { _3DxNodeType.CreateElement() } : Array.Empty<PluginNodeElement>());
+        }
+
+        private void _form_DeviceConnectedChanged(object sender, EventArgs e) => UpdateElements();
 
         /// <summary>
         /// Called when a connection to a Kernel has been established
@@ -147,6 +160,7 @@ namespace Lumos3DconnexionPlugin
             base.DisposePlugin(disposing);
             if (_form != null)
             {
+                _form.DeviceConnectedChanged -= _form_DeviceConnectedChanged;
                 _form.PluginEnabled = false;
                 _form.Dispose();
                 _form = null;
