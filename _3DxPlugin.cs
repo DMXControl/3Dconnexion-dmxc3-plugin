@@ -10,7 +10,7 @@ using org.dmxc.lumos.Kernel.DeviceProperties;
 using Lumos.GUI.Connection;
 using Lumos.GUI.Facade.DeviceProperties;
 using Lumos.GUI.Input.v2;
-using Lumos.GUI.Input.v2.PluginNodes;
+using org.dmxc.lumos.Kernel.Input.v2.PluginNodes;
 using LumosLIB.Kernel.Scene.Fanning;
 using org.dmxc.lumos.Kernel.PropertyType;
 using LumosLIB.Tools;
