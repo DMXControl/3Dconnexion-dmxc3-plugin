@@ -57,14 +57,14 @@ pipeline {
 				
 				//  Then add the current build number in the version number and build the branch
 				changeAsmVer versionPattern: '$BUILD_NUMBER', regexPattern: '(Assembly(.*)Version\\("(.+)\\.(.+)\\.(.+)\\.(.+)")', replacementPattern: 'Assembly\$2Version("\$3.\$4.\$5.%s"'
-				bat "\"${MSBuild}\" Lumos3DconnexionPlugin.sln /p:Configuration=Debug /t:Clean;Rebuild /p:Platform=\"x86\" "
+				bat "\"${MSBuild}\" Lumos3DconnexionPlugin.sln /p:Configuration=Debug /t:Clean;Rebuild /p:Platform=\"Any CPU\" "
 			}
 		}
 		stage('Build Release Configuration'){
 			steps {
 				script {
 					//  Build the release configuration of the project
-					bat "\"${MSBuild}\" Lumos3DconnexionPlugin.sln /p:Configuration=Release /t:Clean;Rebuild /p:Platform=\"x86\" "
+					bat "\"${MSBuild}\" Lumos3DconnexionPlugin.sln /p:Configuration=Release /t:Clean;Rebuild /p:Platform=\"Any CPU\" "
 				}
 			}
 		}
