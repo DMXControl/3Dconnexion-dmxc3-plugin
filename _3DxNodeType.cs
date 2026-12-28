@@ -22,9 +22,9 @@ namespace Lumos3DconnexionPlugin
         public const double MIN_VALUE = 0;
         public const double MAX_VALUE = 100;
 
-        public static PluginNodeTypeBuilder CreateBuilder(GuiPluginBase plugin)
+        public static NodeTypeBuilder CreateBuilder(GuiPluginBase plugin)
         {
-            var builder = PluginNodeTypeBuilder.Create(plugin, TYPE_ID, _3DxPlugin.PLUGIN_NAME)
+            var builder = NodeTypeBuilder.Create(plugin, TYPE_ID, _3DxPlugin.PLUGIN_NAME)
                 .WithCategory(_3DxPlugin.PLUGIN_NAME)
                 .WithDescription("The six axes of the 3D mouse: moving and rotating along X, Y and Z");
 
