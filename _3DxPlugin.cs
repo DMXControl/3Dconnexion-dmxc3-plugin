@@ -10,6 +10,7 @@ using org.dmxc.lumos.Kernel.DeviceProperties;
 using Lumos.GUI.Connection;
 using Lumos.GUI.Facade.DeviceProperties;
 using Lumos.GUI.Input.v2;
+using org.dmxc.lumos.Kernel.Input.v2.Nodes;
 using org.dmxc.lumos.Kernel.Input.v2.PluginNodes;
 using LumosLIB.Kernel.Scene.Fanning;
 using org.dmxc.lumos.Kernel.PropertyType;
@@ -100,7 +101,7 @@ namespace Lumos3DconnexionPlugin
         {
             var form = _form;
             var connected = (form != null) && form.IsDeviceConnected;
-            _nodeType?.SetElements(connected ? new[] { _3DxNodeType.CreateElement() } : Array.Empty<PluginNodeElement>());
+            _nodeType?.SetElements(connected ? new[] { _3DxNodeType.CreateElement() } : Array.Empty<NodeElement>());
         }
 
         private void _form_DeviceConnectedChanged(object sender, EventArgs e) => UpdateElements();

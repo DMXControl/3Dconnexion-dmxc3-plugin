@@ -1,6 +1,6 @@
 ﻿using Lumos.GUI.Plugin;
 using LumosProtobuf.Input;
-using org.dmxc.lumos.Kernel.Input.v2.PluginNodes;
+using org.dmxc.lumos.Kernel.Input.v2.Nodes;
 using System;
 using System.Linq;
 
@@ -37,7 +37,7 @@ namespace Lumos3DconnexionPlugin
             return builder;
         }
 
-        public static PluginNodeElement CreateElement() => new PluginNodeElement(ELEMENT_ID, _3DxPlugin.PLUGIN_NAME);
+        public static NodeElement CreateElement() => new NodeElement(ELEMENT_ID, _3DxPlugin.PLUGIN_NAME);
 
         /// <summary>
         /// Never changes, so the connections of the port are kept
